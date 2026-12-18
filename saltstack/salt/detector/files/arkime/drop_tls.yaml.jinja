@@ -8,3 +8,23 @@ rules:
       - tls
     ops:
       _maxPacketsToSave: 12
+
+  - name: "Drop SMB - port.dst 445"
+    when: "fieldSet"
+    fields:
+      protocols:
+      - tcp
+      port.dst:
+      - 445
+    ops:
+      _maxPacketsToSave: 32
+
+  - name: "Drop SMB - port.src 445"
+    when: "fieldSet"
+    fields:
+      protocols:
+      - tcp
+      port.src:
+      - 445
+    ops:
+      _maxPacketsToSave: 32
